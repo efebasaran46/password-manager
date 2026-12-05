@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+certs/
+*.pem
+*.key
+*.cer
+*.db
+*.db-shm
+*.db-wal
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+build/
+dist/
