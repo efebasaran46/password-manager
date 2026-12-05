@@ -81,7 +81,3 @@ Eski ve kullanıcıya bağlanmamış parola kayıtları otomatik olarak yeni hes
 - **Port kullanımda:** Uygulamanın açık olduğu terminalde `Ctrl+C` bas. İstersen `.env` dosyasına `PORT=5001` ekleyip yeniden başlat; adres `https://localhost:5001` olur.
 - **Sertifika uyarısı veya sertifika dosyası eksik:** Uygulamayı durdurup `python setup_local_https.py` çalıştır; ardından `python start.py` ile aç. Gerekirse tarayıcıyı tamamen kapatıp yeniden başlat.
 - **Başka bilgisayardan erişemiyorum:** Bu beklenen davranış; uygulama yalnızca `localhost` için ayarlanmıştır.
-
-## GitHub'a Yükleme
-
-Bu klasör henüz Git deposu değil. `.gitignore`, `.env`, veritabanı, sertifikalar ve özel anahtar dosyalarını dışarıda tutar; `.env.example` paylaşılabilir bir şablondur. Git deposunu başlattıktan sonra yüklemeden önce `git status --short` çıktısını gözden geçir. Gizli dosyalar daha önce commit edildiyse `.gitignore` tek başına yetmez; anahtarları yenilemek ve Git geçmişini temizlemek gerekir.
