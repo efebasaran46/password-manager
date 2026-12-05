@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kasam | Şifre kasası</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell vault-shell">
+        <header class="topbar">
+            <a class="wordmark" href="{{ url_for('index') }}"><span class="brand-mark">K</span> kasa<span class="wordmark-period">.</span></a>
+            <div class="account-tools">
+                <span class="account-name">{{ user.username }}</span>
+                <form action="{{ url_for('logout') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="quiet-button" type="submit">Çıkış</button>
+                </form>
+            </div>
+        </header>
+
+        <section class="vault-heading">
+            <div>
+                <p class="eyebrow">KİŞİSEL KASAN</p>
+                <h1>Hesapların, <em>güvende.</em></h1>
+            </div>
+            <div class="heading-actions">
+                <a class="secondary-button" href="{{ url_for('password_generator') }}">Şifre üret</a>
+                <a class="primary-button" href="{{ url_for('show_add_form') }}"><span aria-hidden="true">+</span> Yeni kayıt</a>
+            </div>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<div class="notices">{% for category, message in messages %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+        {% endwith %}
+
+        <section class="vault-content" aria-label="Kayıtlı hesaplar">
+            <div class="list-heading"><span>Hesap bilgileri</span><span>{{ data|length }} kayıt</span></div>
+            {% if data %}
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th>Platform</th><th>Kullanıcı adı</th><th>Parola</th><th><span class="visually-hidden">İşlemler</span></th></tr></thead>
+                    <tbody>
+                    {% for entry in data %}
+                        <tr>
+                            <td class="platform-cell">{{ entry.platform }}</td>
+                            <td>{{ entry.username }}</td>
+                            <td>
+                                <span class="password-value" data-password="{{ entry.password }}">••••••••••</span>
+                                <button class="text-button reveal-button" type="button" aria-label="Parolayı göster">Göster</button>
+                            </td>
+                            <td class="actions-cell">
+                                <button class="icon-button copy-button" type="button" title="Parolayı kopyala" aria-label="Parolayı kopyala">Kopyala</button>
+                                <form class="delete-form" action="{{ url_for('delete_password', entry_id=entry.id) }}" method="post">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="icon-button delete-button" type="submit" title="Kaydı sil" aria-label="Kaydı sil">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <span class="empty-mark" aria-hidden="true">＋</span>
+                <h2>Kasan henüz boş</h2>
+                <p>İlk giriş bilgini ekleyerek başlayabilirsin.</p>
+                <a class="text-link" href="{{ url_for('show_add_form') }}">İlk kaydı ekle <span aria-hidden="true">→</span></a>
+            </div>
+            {% endif %}
+        </section>
+        <footer class="vault-footer">
+            <span>Yalnızca senin hesabına bağlı kayıtlar gösterilir.</span>
+            <span class="footer-tools"><span>Şifreli saklama · AES-GCM</span><a class="danger-link" href="{{ url_for('delete_account') }}">Hesabı sil</a></span>
+        </footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>

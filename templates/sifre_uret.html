@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Şifre üret | Kasa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell form-shell">
+        <header class="topbar generator-topbar">
+            <a class="wordmark" href="{{ url_for('index') }}"><span class="brand-mark">K</span> kasa<span class="wordmark-period">.</span></a>
+            <div class="account-tools">
+                <span class="account-name">{{ user.username }}</span>
+                <a class="quiet-button" href="{{ url_for('index') }}">Kasaya dön</a>
+            </div>
+        </header>
+        <section class="form-panel generator-panel" id="password-generator" aria-labelledby="generator-title">
+            <p class="eyebrow">YENİ PAROLA</p>
+            <h1 id="generator-title">Güçlü ve <em>rastgele.</em></h1>
+
+            <div class="generated-row">
+                <label class="visually-hidden" for="generated-password">Üretilen parola</label>
+                <input id="generated-password" type="text" readonly autocomplete="off" spellcheck="false" aria-live="polite">
+                <button class="icon-button" id="copy-generated-password" type="button" title="Panoya kopyala" aria-label="Panoya kopyala">Kopyala</button>
+            </div>
+
+            <div class="range-heading">
+                <label for="password-length">Uzunluk</label>
+                <output id="password-length-output" for="password-length">20</output>
+            </div>
+            <input id="password-length" class="length-range" type="range" min="12" max="64" value="20">
+
+            <fieldset class="generator-options">
+                <legend>Karakter türleri</legend>
+                <label class="option-toggle"><input id="include-lowercase" type="checkbox" checked><span>Küçük harf</span></label>
+                <label class="option-toggle"><input id="include-uppercase" type="checkbox" checked><span>Büyük harf</span></label>
+                <label class="option-toggle"><input id="include-numbers" type="checkbox" checked><span>Rakam</span></label>
+                <label class="option-toggle"><input id="include-symbols" type="checkbox" checked><span>Sembol</span></label>
+            </fieldset>
+            <label class="option-toggle ambiguous-toggle"><input id="exclude-ambiguous" type="checkbox" checked><span>Benzer karakterleri çıkar</span></label>
+            <button class="primary-button full-button" id="generate-password" type="button">Yeni parola üret <span aria-hidden="true">↻</span></button>
+            <p class="generator-status" id="generator-status" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</body>
+</html>

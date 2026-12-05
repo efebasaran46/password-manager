@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giriş | Kasa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-layout">
+        <section class="auth-story">
+            <a class="wordmark" href="{{ url_for('login') }}"><span class="brand-mark">K</span> kasa<span class="wordmark-period">.</span></a>
+            <div class="story-copy">
+                <p class="eyebrow">DİJİTAL ALANIN, SANA AİT</p>
+                <h1>Her şey<br>yerinde.<br><em>Sadece sende.</em></h1>
+                <p class="story-note">Giriş bilgilerini tek bir özel kasada, şifrelenmiş olarak tut.</p>
+            </div>
+            <span class="story-index">01 / PRIVATE VAULT</span>
+        </section>
+        <section class="auth-form-wrap">
+            <div class="auth-form-box">
+                <p class="eyebrow">TEKRAR HOŞ GELDİN</p>
+                <h2>Kasana giriş yap</h2>
+                <p class="auth-subtitle">Hesabına devam etmek için bilgilerini gir.</p>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}<div class="notices">{% for category, message in messages %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+                {% endwith %}
+                <form class="stacked-form" action="{{ url_for('login') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <label for="username">Kullanıcı adı</label>
+                    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+                    <label for="password">Ana parola</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    <button class="primary-button full-button" type="submit">Giriş yap <span aria-hidden="true">→</span></button>
+                </form>
+                <p class="auth-switch">Henüz hesabın yok mu? <a href="{{ url_for('register') }}">Kayıt ol</a></p>
+            </div>
+            <footer class="auth-footer">Güvenli oturum · AES-GCM ile şifreli saklama</footer>
+        </section>
+    </main>
+</body>
+</html>

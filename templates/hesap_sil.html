@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hesabı sil | Kasa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell form-shell">
+        <a class="back-link" href="{{ url_for('index') }}">← Kasaya dön</a>
+        <section class="form-panel">
+            <p class="eyebrow">GERİ ALINAMAZ İŞLEM</p>
+            <h1>Hesabını <em>kapat.</em></h1>
+            <p class="form-intro">Hesabın ve kasandaki tüm kayıtlar kalıcı olarak silinecek. Devam etmek için ana parolanı doğrula.</p>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}<div class="notices">{% for category, message in messages %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+            {% endwith %}
+            <form class="stacked-form" action="{{ url_for('delete_account') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="current-password">Ana parolan</label>
+                <input id="current-password" name="current_password" type="password" autocomplete="current-password" required autofocus>
+                <button class="danger-button full-button" type="submit">Hesabı ve tüm kayıtları sil</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

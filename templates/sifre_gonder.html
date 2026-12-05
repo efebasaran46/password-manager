@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yeni kayıt | Kasa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell form-shell">
+        <a class="back-link" href="{{ url_for('index') }}">← Kasaya dön</a>
+        <section class="form-panel">
+            <p class="eyebrow">YENİ KAYIT</p>
+            <h1>Bir hesabı <em>sakla.</em></h1>
+            <p class="form-intro">Giriş bilgilerin şifrelenerek kişisel kasana eklenir.</p>
+            <form class="stacked-form" action="{{ url_for('add_password') }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="platform">Platform</label>
+                <input id="platform" name="platform" type="text" maxlength="500" autocomplete="organization" placeholder="Örn. E-posta" required autofocus>
+                <label for="username">Kullanıcı adı veya e-posta</label>
+                <input id="username" name="username" type="text" maxlength="500" autocomplete="username" required>
+                <label for="password">Parola</label>
+                <input id="password" name="password" type="password" maxlength="500" autocomplete="new-password" required>
+                <button class="primary-button full-button" type="submit">Kaydı şifrele ve ekle <span aria-hidden="true">→</span></button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

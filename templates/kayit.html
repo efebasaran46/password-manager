@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kayıt ol | Kasa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-layout">
+        <section class="auth-story signup-story">
+            <a class="wordmark" href="{{ url_for('register') }}"><span class="brand-mark">K</span> kasa<span class="wordmark-period">.</span></a>
+            <div class="story-copy">
+                <p class="eyebrow">KENDİ KASANI OLUŞTUR</p>
+                <h1>Daha az<br>hatırla.<br><em>Daha güvende ol.</em></h1>
+                <p class="story-note">Her hesabın kendi kasasına sahip. Kayıtların başka kullanıcılara açılmaz.</p>
+            </div>
+            <span class="story-index">02 / YOUR SPACE</span>
+        </section>
+        <section class="auth-form-wrap">
+            <div class="auth-form-box">
+                <p class="eyebrow">YENİ HESAP</p>
+                <h2>Kasana adım at</h2>
+                <p class="auth-subtitle">Kullanıcı adını ve güçlü bir ana parola belirle.</p>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}<div class="notices">{% for category, message in messages %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+                {% endwith %}
+                <form class="stacked-form" action="{{ url_for('register') }}" method="post">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <label for="username">Kullanıcı adı</label>
+                    <input id="username" name="username" type="text" minlength="3" maxlength="40" pattern="[A-Za-z0-9_]+" autocomplete="username" required autofocus>
+                    <label for="password">Ana parola</label>
+                    <input id="password" name="password" type="password" minlength="12" maxlength="1024" autocomplete="new-password" required>
+                    <p class="field-hint">En az 12 karakter kullan. Bu parola veritabanında açık olarak saklanmaz.</p>
+                    <button class="primary-button full-button" type="submit">Hesap oluştur <span aria-hidden="true">→</span></button>
+                </form>
+                <p class="auth-switch">Zaten hesabın var mı? <a href="{{ url_for('login') }}">Giriş yap</a></p>
+            </div>
+            <footer class="auth-footer">Güvenli oturum · AES-GCM ile şifreli saklama</footer>
+        </section>
+    </main>
+</body>
+</html>
