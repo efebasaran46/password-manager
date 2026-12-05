@@ -1,4 +1,4 @@
-# Kasa
+# Şifre Yöneticisi
 
 Windows laptopta çalışan, hesap girişli yerel parola kasası. Uygulama HTTPS kullanır ve yalnızca kendi bilgisayarından erişilecek şekilde `localhost` üzerinde dinler.
 
